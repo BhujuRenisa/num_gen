@@ -1,53 +1,100 @@
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NumGenPages extends StatefulWidget {
-  const new({super.key});
+class NumGenPages extends StatelessWidget {
+  const NumGenPages({super.key});
 
-  @override
-  State<NumGenPages> createState() => _NumGenPagesState();
-}
-
-class _NumGenPagesState extends State<NumGenPages> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFF5F6FF), 
       appBar: AppBar(
-        title: const Text(
-          'Number Generator',
-          style: TextStyle(
-          fontWeight: FontWeight.bold, 
-        ),
-        ),
+        title: const Text('Number Generator'),
         centerTitle: true,
-        backgroundColor: Colors.cyanAccent,
+        backgroundColor: const Color.fromARGB(255, 103, 171, 171),
         foregroundColor: Colors.white,
       ), 
-      body: SafeArea(child: SingleChildScrollView(
+      body: SingleChildScrollView(
         child: Padding(padding: EdgeInsets.all(20),
-        child: Column(
+        child:Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(height: 25),
-            Text("Choose the greater number!!!", 
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 23,
+            SizedBox(height:30), 
+            Text('Choose the Greater Number!!', 
+            style:TextStyle(
               fontWeight: FontWeight.bold,
-              color: Color(0xFF292D60),
             ),
+            ), 
+            SizedBox(height: 30), 
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Container(
+                  width: 120, 
+                  height: 120,
+                  color: const Color.fromARGB(255, 54, 191, 255),
+                  child: Center(
+                    child: Text('24', style: TextStyle(fontSize: 35),
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 120,
+                   height:120, 
+                   color: Color.fromARGB(255, 54, 191, 255),
+                   child: Center(
+                    child:Text('76', 
+                    style: TextStyle(fontSize: 35), 
+                    ),
+                   ),
+                ),
+              ],
             ),
-            SizedBox(height:10), 
-            Text("Tap num you think is bigger...",
+            SizedBox(height: 30), 
+            Text('Select a number above', 
+            style: TextStyle(fontSize: 18), 
+            ), 
+            SizedBox(height: 30), 
+            Text('Your Results', 
             style: TextStyle(
-              fontSize: 15, 
-              color:Colors.grey,
+              fontSize: 22, 
+              fontWeight: FontWeight.bold,
             ),
             ),
-
+            SizedBox(height: 20), 
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Column(
+                  children: [
+                    Text('7', style: TextStyle(
+                      fontSize: 30,
+                      color: Colors.lightGreen,
+                    ),
+                    ),
+                    Text('Correct'),
+                  ],
+                ),
+                Column(
+                  children: [
+                    Text('3', 
+                    style: TextStyle(
+                      fontSize: 30, 
+                      color: Colors.red, 
+                    ),
+                    ),
+                    Text('Incorrect'), 
+                  ], 
+                ), 
+              ],
+            ),
+            SizedBox(height: 30), 
+            ElevatedButton(onPressed: () {},
+             child: Text('Reset Game'), 
+             ), 
           ],
-        ) )
-      ))
+        ),
+        )
+      )
+      
     );
   }
 }
