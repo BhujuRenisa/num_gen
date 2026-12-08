@@ -1,9 +1,21 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:number_generator/logic/num_gen_logic.dart';
 
-class NumGenPages extends StatelessWidget {
+class NumGenPages extends StatefulWidget {
   const NumGenPages({super.key});
 
   @override
+  State<NumGenPages> createState() => _NumGenPagesState();
+}
+
+class _NumGenPagesState extends State<NumGenPages> {
+   NumGenLogic game = NumGenLogic();
+  @override
+  void initState(){
+    super.initState(); 
+    game.GeneratorNumbers(); 
+  }
+ 
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -27,29 +39,51 @@ class NumGenPages extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                Container(
+                GestureDetector(
+                  onTap: (){
+                    if(!game.gameOver){
+                      setState(() {
+                        game.checkAnswer(game.number1);
+                      });
+                    }
+                  },
+                
+                child: Container(
                   width: 120, 
                   height: 120,
-                  color: const Color.fromARGB(255, 54, 191, 255),
+                  color: const Color.fromARGB(255, 228, 231, 228),
                   child: Center(
-                    child: Text('24', style: TextStyle(fontSize: 35),
+                    child: Text('${game.number1}', style: TextStyle(fontSize: 35),
                     ),
                   ),
                 ),
-                Container(
+                ),
+                GestureDetector(
+                  onTap: () {
+                    if(!game.gameOver){
+                      setState(() {
+                        game.checkAnswer(game.number2);
+                      });
+                    }
+                  },
+                
+                child: Container(
                   width: 120,
                    height:120, 
-                   color: Color.fromARGB(255, 54, 191, 255),
+                   color: const Color.fromARGB(255, 228, 231, 228),
                    child: Center(
-                    child:Text('76', 
+                    child:Text('${game.number2}', 
                     style: TextStyle(fontSize: 35), 
                     ),
                    ),
                 ),
+                ),
               ],
             ),
             SizedBox(height: 30), 
-            Text('Select a number above', 
+            Text(
+              game.gameOver? game.getFinalResult(): game.result.isEmpty
+              ? 'select a number above': game.result, 
             style: TextStyle(fontSize: 18), 
             ), 
             SizedBox(height: 30), 
@@ -65,7 +99,7 @@ class NumGenPages extends StatelessWidget {
               children: [
                 Column(
                   children: [
-                    Text('7', style: TextStyle(
+                    Text('${game.correct}', style: TextStyle(
                       fontSize: 30,
                       color: Colors.lightGreen,
                     ),
@@ -75,7 +109,7 @@ class NumGenPages extends StatelessWidget {
                 ),
                 Column(
                   children: [
-                    Text('3', 
+                    Text('${game.incorrect}', 
                     style: TextStyle(
                       fontSize: 30, 
                       color: Colors.red, 
@@ -87,7 +121,11 @@ class NumGenPages extends StatelessWidget {
               ],
             ),
             SizedBox(height: 30), 
-            ElevatedButton(onPressed: () {},
+            ElevatedButton(onPressed: () {
+              setState(() {
+                game.resetGame();
+              });
+            },
              child: Text('Reset Game'), 
              ), 
           ],
@@ -96,5 +134,6 @@ class NumGenPages extends StatelessWidget {
       )
       
     );
+  
   }
 }
